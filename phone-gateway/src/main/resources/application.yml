@@ -1,0 +1,21 @@
+quarkus:
+  application:
+    name: phone-gateway
+  http:
+    port: 8093
+  swagger-ui:
+    always-include: true
+    urls:
+      default: /camel-openapi
+
+camel:
+  rest:
+    api-context-path: /camel-openapi
+
+phone:
+  owner:
+    url: http://localhost:8091/phone-owner
+  charge:
+    url: http://localhost:8092/soap/phone-charge
+
+

@@ -12,4 +12,7 @@ quarkus:
         frontend-user: phone-owner.read
         integration-user: phone-owner.read
 
-
+"%dev":
+  quarkus:
+    http:
+      port: 8091

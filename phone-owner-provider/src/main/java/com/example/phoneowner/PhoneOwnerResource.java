@@ -16,13 +16,16 @@ import org.eclipse.microprofile.openapi.annotations.media.Schema;
 import org.eclipse.microprofile.openapi.annotations.parameters.Parameter;
 import org.eclipse.microprofile.openapi.annotations.responses.APIResponse;
 import org.eclipse.microprofile.openapi.annotations.tags.Tag;
+import org.jboss.logging.Logger;
 
 @Path("/phone-owner")
 @Produces(MediaType.APPLICATION_JSON)
 @Consumes(MediaType.APPLICATION_JSON)
 @Tag(name = "Phone Owner API", description = "Operations to retrieve phone line owner data")
-@Authenticated
+// @Authenticated
 public class PhoneOwnerResource {
+
+    private static final Logger LOG = Logger.getLogger(PhoneOwnerResource.class);
 
     @Inject
     PhoneOwnerRepository repository;
@@ -42,6 +45,7 @@ public class PhoneOwnerResource {
     public Response getByPhoneNumber(
             @Parameter(description = "Phone number used as lookup key", required = true, example = "5511998760001")
             @PathParam("phoneNumber") String phoneNumber) {
+        LOG.infof("phone-owner-provider received request for phoneNumber: %s", phoneNumber);
         PhoneOwner owner = repository.findByPhoneNumber(phoneNumber);
         if (owner == null) {
             throw new NotFoundException();

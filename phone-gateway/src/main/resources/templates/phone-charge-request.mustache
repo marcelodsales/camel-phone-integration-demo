@@ -1,0 +1,18 @@
+<soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"
+               xmlns:ns="http://example.com/phone-charge">
+    <soap:Body>
+        <ns:getPhoneCharges>
+            <request>
+                <phoneNumber>{{phoneNumber}}</phoneNumber>
+                {{#from}}
+                <from>{{from}}</from>
+                {{/from}}
+                {{#to}}
+                <to>{{to}}</to>
+                {{/to}}
+            </request>
+        </ns:getPhoneCharges>
+    </soap:Body>
+</soap:Envelope>
+
+
