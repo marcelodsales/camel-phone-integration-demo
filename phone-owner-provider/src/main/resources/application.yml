@@ -1,0 +1,15 @@
+quarkus:
+  mongodb:
+    database: phone-owner-db
+  keycloak:
+    devservices:
+      realm-name: example-telekon
+      port: 7171
+      users:
+        frontend-user: frontend-user
+        integration-user: integration-user
+      roles:
+        frontend-user: phone-owner.read
+        integration-user: phone-owner.read
+
+
